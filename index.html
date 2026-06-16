@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>🏋️ Synergy</h1>
+        <p>Track your health and fitness progress</p>
+        <button onclick="logout()" class="logout-btn">
+    Logout
+</button>
+    </header>
+
+    <div class="container">
+
+        <section class="card">
+            <h2>BMI Calculator</h2>
+
+            <label>Weight (kg)</label>
+            <input type="number" id="weight" placeholder="Enter weight">
+
+            <label>Height (cm)</label>
+            <input type="number" id="height" placeholder="Enter height">
+
+            <button onclick="calculateBMI()">
+                Calculate BMI
+            </button>
+
+            <div id="bmiResult" class="result"></div>
+
+            <div id="exerciseSuggestion" class="suggestion"></div>
+
+            <div id="dietSuggestion" class="suggestion"></div>
+        </section>
+
+
+        <section class="card">
+            <h2>Daily Calories Calculator</h2>
+
+            <label>Age</label>
+            <input type="number" id="age" placeholder="Enter age">
+
+            <label>Gender</label>
+            <select id="gender">
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <label>Activity Level</label>
+            <select id="activity">
+                <option value="">Select Activity</option>
+
+                <option value="1.2">
+                    Sedentary
+                </option>
+
+                <option value="1.375">
+                    Lightly Active
+                </option>
+
+                <option value="1.55">
+                    Moderately Active
+                </option>
+
+                <option value="1.725">
+                    Very Active
+                </option>
+
+                <option value="1.9">
+                    Extra Active
+                </option>
+            </select>
+
+            <button onclick="calculateCalories()">
+                Calculate Calories
+            </button>
+
+            <div id="calorieResult" class="result"></div>
+        </section>
+
+
+        <section class="card">
+            <h2>Water Intake Tracker</h2>
+
+            <p id="waterGoal">
+                Daily Goal: -- L
+            </p>
+
+            <p id="waterConsumed">
+                Consumed: 0 ml
+            </p>
+
+            <div class="water-buttons">
+
+                <button onclick="addWater(250)">
+                    +250 ml
+                </button>
+
+                <button onclick="addWater(500)">
+                    +500 ml
+                </button>
+
+                <button onclick="resetWater()">
+                    Reset
+                </button>
+
+            </div>
+
+            <progress
+                id="waterProgress"
+                value="0"
+                max="100">
+            </progress>
+        </section>
+
+
+        <section class="card">
+            <h2>Step Counter</h2>
+
+            <label>Add Steps</label>
+
+            <input
+                type="number"
+                id="stepsInput"
+                placeholder="Enter steps">
+
+            <button onclick="addSteps()">
+                Add Steps
+            </button>
+
+            <button onclick="resetSteps()">
+                Reset
+            </button>
+
+            <p id="stepDisplay">
+                0 / 10000 Steps
+            </p>
+
+            <progress
+                id="stepProgress"
+                value="0"
+                max="10000">
+            </progress>
+        </section>
+
+
+        
+        <section class="card">
+            <h2>Today's Summary</h2>
+
+            <ul class="summary-list">
+
+                <li>
+                    BMI:
+                    <span id="summaryBMI">
+                        --
+                    </span>
+                </li>
+
+                <li>
+                    Calories:
+                    <span id="summaryCalories">
+                        --
+                    </span>
+                </li>
+
+                <li>
+                    Water:
+                    <span id="summaryWater">
+                        --
+                    </span>
+                </li>
+
+                <li>
+                    Steps:
+                    <span id="summarySteps">
+                        --
+                    </span>
+                </li>
+
+            </ul>
+        </section>
+
+
+        
+        <section class="card">
+            <h2>Progress Chart</h2>
+
+            <canvas
+                id="progressChart"
+                height="120">
+            </canvas>
+        </section>
+
+
+        <!-- Save Progress -->
+        <section class="card">
+            <h2>Save Today's Progress</h2>
+
+            <button onclick="saveProgress()">
+                Save Progress
+            </button>
+
+            <button onclick="clearHistory()">
+                Clear History
+            </button>
+
+            <p>
+                Your progress is stored locally
+                in your browser.
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>
+            © 2026 Fitness Tracker |
+            Stay Healthy 💚
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

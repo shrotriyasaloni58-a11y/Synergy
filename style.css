@@ -1,0 +1,272 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    min-height: 100vh;
+    color: #333;
+}
+
+header{
+    text-align: center;
+    color: white;
+    padding: 30px 20px;
+}
+
+header h1{
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+header p{
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+
+.container{
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+
+.card{
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    transition: transform 0.3s ease;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+}
+
+.card h2{
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+
+label{
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+
+input,
+select{
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus{
+    border-color: #5a67d8;
+    box-shadow: 0 0 6px rgba(90,103,216,0.3);
+}
+
+
+button{
+    width: 100%;
+    margin-top: 15px;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background-color: #4CAF50;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background-color: #43a047;
+}
+
+button:active{
+    transform: scale(0.98);
+}
+
+.result{
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #f7f9fc;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.6;
+}
+
+.suggestion{
+    margin-top: 12px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eef5ff;
+    line-height: 1.7;
+}
+
+.water-buttons{
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.water-buttons button{
+    flex: 1;
+    min-width: 90px;
+}
+
+
+progress{
+    width: 100%;
+    height: 25px;
+    margin-top: 15px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+progress::-webkit-progress-bar{
+    background-color: #eeeeee;
+    border-radius: 20px;
+}
+
+progress::-webkit-progress-value{
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    border-radius: 20px;
+}
+
+progress::-moz-progress-bar{
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+}
+
+#stepDisplay,
+#waterGoal,
+#waterConsumed{
+    margin-top: 12px;
+    font-weight: 500;
+}
+
+
+.summary-list{
+    list-style: none;
+}
+
+.summary-list li{
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #ececec;
+    font-size: 15px;
+}
+
+.summary-list li:last-child{
+    border-bottom: none;
+}
+
+.summary-list span{
+    font-weight: 600;
+    color: #4CAF50;
+}
+
+
+canvas{
+    margin-top: 20px;
+    width: 100% !important;
+}
+
+
+footer{
+    text-align: center;
+    color: white;
+    padding: 20px;
+    font-size: 14px;
+}
+
+.underweight{
+    color: #ff9800;
+}
+
+.fit{
+    color: #4CAF50;
+}
+
+.overweight{
+    color: #ff5722;
+}
+
+.obese{
+    color: #d32f2f;
+}
+
+@media (max-width: 768px){
+
+    header h1{
+        font-size: 2rem;
+    }
+
+    .container{
+        width: 95%;
+        grid-template-columns: 1fr;
+    }
+
+    .card{
+        padding: 20px;
+    }
+
+    .water-buttons{
+        flex-direction: column;
+    }
+
+    .water-buttons button{
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px){
+
+    header{
+        padding: 25px 15px;
+    }
+
+    header h1{
+        font-size: 1.7rem;
+    }
+
+    .card h2{
+        font-size: 1.2rem;
+    }
+
+    input,
+    select,
+    button{
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .summary-list li{
+        font-size: 14px;
+    }
+}

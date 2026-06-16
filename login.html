@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Tracker Login</title>
+
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="form-box">
+
+            <h1>SYNERGY</h1>
+<p>Get fit and healthy with us</p>
+            <div id="signupForm">
+
+                <h2>Sign Up</h2>
+
+                <input type="text"
+                       id="signupName"
+                       placeholder="Full Name">
+
+                <input type="email"
+                       id="signupEmail"
+                       placeholder="Email">
+
+                <input type="password"
+                       id="signupPassword"
+                       placeholder="Password">
+
+                <button onclick="signup()">
+                    Sign Up
+                </button>
+
+                <p>
+                    Already have an account?
+                    <a href="#"
+                       onclick="showLogin()">
+                        Login
+                    </a>
+                </p>
+
+            </div>
+
+
+            <div id="loginForm"
+                 style="display: none;">
+
+                <h2>Login</h2>
+
+                <input type="email"
+                       id="loginEmail"
+                       placeholder="Email">
+
+                <input type="password"
+                       id="loginPassword"
+                       placeholder="Password">
+
+                <button onclick="login()">
+                    Login
+                </button>
+
+                <p>
+                    Don't have an account?
+                    <a href="#"
+                       onclick="showSignup()">
+                        Sign Up
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="login.js"></script>
+
+</body>
+</html>
